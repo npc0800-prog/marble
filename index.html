@@ -112,6 +112,9 @@
   .result .row { display: flex; gap: 18px; }
   .result .row .btn { width: 92px; height: 92px; border-radius: 28px; }
   .result .row .btn svg { width: 50px; height: 50px; }
+  /* 「再玩一次／下一關」：用播放箭頭 + 文字，不用重新整理的圖示（會被看成「重新整理網頁」） */
+  .result .row .btn.go { width: auto; min-width: 92px; padding: 0 30px 0 22px; display: inline-flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+  .result .row .btn.go svg { width: 40px; height: 40px; }
   .toast { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); z-index: 25; background: #fff; border-radius: 24px; padding: 14px 26px;
            font-size: clamp(24px, 4vw, 34px); font-weight: 800; box-shadow: 0 10px 30px var(--shadow); animation: toastpop .4s cubic-bezier(.2, 1.6, .4, 1); pointer-events: none; }
   #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
@@ -171,8 +174,8 @@
     <div class="sum" id="sum"></div>
     <div class="best" id="resBest"></div>
     <div class="row">
-      <button class="btn on" id="bReplay" aria-label="再玩一次">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      <button class="btn on go" id="bReplay" aria-label="再玩一次">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg><span id="replayLbl">再玩一次</span>
       </button>
       <button class="btn" id="bBack" aria-label="回彈珠台首頁">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
@@ -888,6 +891,8 @@ function endRound() {
   }, 800);
 }
 function showResult(prev, up) {
+  $("replayLbl").textContent = up ? "下一關" : "再玩一次";   // 難度升級了，按鈕就寫「下一關」
+  $("bReplay").setAttribute("aria-label", $("replayLbl").textContent);
   const Lv = lv();
   $("resTitle").textContent = target ? (reached ? `湊到 ${score} 分！` : `差一點點！${score} 分`) : `得到 ${score} 分！`;
   const box = $("caught");
